@@ -1,9 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
-<footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1024">
+  <meta name="description" content="Discover free, fun puzzle games for Android from Dive Studio.">
+  <title>Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Dive Studio home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-name">DIVE <span>STUDIO</span></span>
+      </a>
+      <a class="top-link" href="privacy.html">Privacy</a>
+    </header>
+
+    <main class="wrap home-main">
+      <section class="hero" aria-labelledby="dev">
+        <div class="eyebrow"><span class="status-dot"></span> ANDROID GAMES</div>
+        <h1 id="dev">Games</h1>
+        <p class="hero-copy">Free, fun puzzle games for Android.</p>
+        <div class="hero-line" aria-hidden="true"></div>
+      </section>
+
+      <section class="games-section" aria-labelledby="games-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">OUR COLLECTION</p>
+            <h2 id="games-heading">Explore our games</h2>
+          </div>
+          <span class="section-count" aria-hidden="true">PLAY · DISCOVER · ENJOY</span>
+        </div>
+        <div id="apps" class="apps-grid"></div>
+      </section>
+
+      <section class="about-strip">
+        <span class="about-icon" aria-hidden="true">✦</span>
+        <div>
+          <h2>Made for a little everyday fun.</h2>
+          <p>Simple, enjoyable games designed to bring a moment of fun to your day.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">DIVE STUDIO</div>
+          <p class="muted">Free, fun puzzle games for Android.</p>
+        </div>
+        <div class="footer-meta">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="footer-separator">·</span>
+          <span class="muted">Contact: <span id="mail"></span></span>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="footer-year">2026</span> Dive Studio. All rights reserved.</div>
+    </footer>
+  </div>
+
 <script>
 fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
 document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
 (a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
-</script></body></html>
+</script>
+</body>
+</html>
