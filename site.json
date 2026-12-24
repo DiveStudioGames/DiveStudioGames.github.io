@@ -2,6 +2,6 @@
   "developerName": "Dive Studio",
   "email": "tayyabop790@gmail.com",
   "apps": [
-    { "name": "Color Match Sort", "playUrl": "" }
+    { "name": "Color Match Sort", "playUrl": "https://github.com/DiveStudioGames/color-match-sort-releases/releases/download/Color_Match_Sort/app-release.apk" }
   ]
 }
