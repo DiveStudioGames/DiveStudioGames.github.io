@@ -66,9 +66,79 @@
   </div>
 
 <script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
-document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.dirUrl}" target="_blank">Download APK</a> <a class="btn" href="${a.playUrl}" target="_blank">Get it on Amazon Appstore</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
+(async function () {
+  const appsEl = document.getElementById('apps');
+  const mailEl = document.getElementById('mail');
+  try {
+    const response = await fetch('site.json');
+    if (!response.ok) throw new Error('Could not load site.json');
+    const site = await response.json();
+
+    document.getElementById('dev').textContent = `${site.developerName} Games`;
+    document.title = `${site.developerName} Games`;
+    mailEl.textContent = site.email || '';
+
+    (site.apps || []).forEach(app => {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const info = document.createElement('div');
+      info.className = 'game-info';
+
+      const icon = document.createElement('img');
+      icon.className = 'game-icon';
+      icon.src = app.icon || 'images/default-game-icon.svg';
+      icon.alt = `${app.name} icon`;
+      icon.loading = 'lazy';
+      icon.onerror = function () {
+        this.onerror = null;
+        this.src = 'images/default-game-icon.svg';
+      };
+
+      const title = document.createElement('h2');
+      title.textContent = app.name;
+
+      info.append(icon, title);
+      card.append(info);
+
+      const actions = document.createElement('div');
+      actions.className = 'game-actions';
+
+      if (app.dirUrl) {
+        const apk = document.createElement('a');
+        apk.className = 'btn';
+        apk.href = app.dirUrl;
+        apk.target = '_blank';
+        apk.rel = 'noopener noreferrer';
+        apk.textContent = 'Download APK';
+        actions.append(apk);
+      }
+
+      if (app.playUrl) {
+        const store = document.createElement('a');
+        store.className = 'btn btn-secondary';
+        store.href = app.playUrl;
+        store.target = '_blank';
+        store.rel = 'noopener noreferrer';
+        store.textContent = `Get it on ${app.storeName || 'App Store'}`;
+        actions.append(store);
+      }
+
+      if (!app.dirUrl && !app.playUrl) {
+        const coming = document.createElement('p');
+        coming.className = 'muted';
+        coming.textContent = 'Coming soon';
+        actions.append(coming);
+      }
+
+      card.append(actions);
+      appsEl.append(card);
+    });
+  } catch (error) {
+    appsEl.textContent = 'Games could not be loaded. Please try again later.';
+    console.error(error);
+  }
+})();
 </script>
 </body>
 </html>
