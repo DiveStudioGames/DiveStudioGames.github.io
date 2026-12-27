@@ -8,13 +8,6 @@
       "playUrl": "https://www.amazon.com/dp/B0HX5SQG7F",
       "storeName": "Amazon Appstore",
       "icon": "images/icon.png"
-    },
-    {
-      "name": "Arrowzy",
-      "dirUrl": "",
-      "playUrl": "",
-      "storeName": "Amazon Appstore",
-      "icon": "images/default-game-icon.png"
-    }
+    } 
   ]
 }
