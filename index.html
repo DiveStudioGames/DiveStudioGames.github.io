@@ -68,7 +68,7 @@
 <script>
 fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
 document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.dirUrl}" target="_blank">Direct Download</a> <a class="btn" href="${a.playUrl}" target="_blank">Get it on Amazon Appstore</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
+(a.playUrl?`<a class="btn" href="${a.dirUrl}" target="_blank">Download APK</a> <a class="btn" href="${a.playUrl}" target="_blank">Get it on Amazon Appstore</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
 </script>
 </body>
 </html>
