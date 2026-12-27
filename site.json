@@ -4,6 +4,7 @@
   "apps": [
     {
       "name": "Color Match Sort",
+      "dirUrl": "https://github.com/DiveStudioGames/color-match-sort-releases/releases/download/Color_Match_Sort/app-release.apk",
       "playUrl": "https://www.amazon.com/dp/B0HX5SQG7F",
       "storeName": "Amazon Appstore"
     }
